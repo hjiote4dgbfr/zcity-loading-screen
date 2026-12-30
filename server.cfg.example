@@ -1,0 +1,5 @@
+// Замени USERNAME и REPOSITORY на свой GitHub username и имя репозитория.
+sv_loadingurl "https://USERNAME.github.io/REPOSITORY/"
+
+// При желании можно передавать SteamID игрока и карту:
+// sv_loadingurl "https://USERNAME.github.io/REPOSITORY/?steamid=%s&map=%m"

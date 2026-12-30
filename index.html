@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#58c9ec">
+  <meta name="description" content="Z-CITY — Frutiger Aero loading screen">
+  <title>Z-CITY · Connecting</title>
+  <link rel="preload" as="image" href="assets/background-aero.webp">
+  <link rel="preload" as="image" href="assets/background-cats.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene" aria-label="Загрузочный экран Z-CITY">
+    <div class="background background--a is-visible" id="backgroundA" aria-hidden="true"></div>
+    <div class="background background--b" id="backgroundB" aria-hidden="true"></div>
+    <div class="sky-wash" aria-hidden="true"></div>
+
+    <div class="bubble bubble--one" aria-hidden="true"></div>
+    <div class="bubble bubble--two" aria-hidden="true"></div>
+    <div class="bubble bubble--three" aria-hidden="true"></div>
+    <div class="bubble bubble--four" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span>Z</span></div>
+      <div class="brand-copy">
+        <div class="brand-name">Z-CITY</div>
+        <div class="brand-subtitle">A brighter kind of chaos</div>
+      </div>
+      <div class="connection-pill">
+        <span class="connection-dot"></span>
+        <span>ПОДКЛЮЧЕНИЕ</span>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Информация о подключении">
+      <div class="eyebrow"><span class="eyebrow-line"></span> WELCOME TO ANOTHER WORLD</div>
+      <h1>ВХОДИ В <span>Z-CITY</span></h1>
+      <p class="hero-note">Солнце светит, трава зеленеет, а приключения уже ждут.</p>
+    </section>
+
+    <section class="loading-panel glass-panel" aria-live="polite">
+      <div class="panel-heading">
+        <div>
+          <div class="panel-kicker">СИСТЕМА ПОДКЛЮЧЕНИЯ</div>
+          <div class="panel-title" id="loadingStatus">Ожидание подключения к серверу…</div>
+        </div>
+        <div class="orbit-loader" aria-hidden="true"><span></span><i></i></div>
+      </div>
+      <div class="progress-track" id="progressTrack" aria-label="Прогресс загрузки">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="panel-footer">
+        <span id="progressLabel">Подготовка</span>
+        <span id="progressPercent">•••</span>
+      </div>
+      <div class="server-details">
+        <span id="serverName">Z-CITY</span>
+        <span class="detail-separator">•</span>
+        <span id="mapName">Карта загружается</span>
+      </div>
+    </section>
+
+    <aside class="music-panel glass-panel" aria-label="Управление музыкой">
+      <div class="music-disc" aria-hidden="true"><span>♪</span></div>
+      <div class="music-info">
+        <div class="panel-kicker">NOW PLAYING</div>
+        <div class="track-title">LEASE</div>
+        <div class="track-artist">Takeshi Abo</div>
+      </div>
+      <button class="music-button" id="musicButton" type="button" aria-label="Включить музыку" title="Включить музыку">
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2a.8.8 0 0 0-1.2.7Z"/></svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <div class="volume-row">
+        <span aria-hidden="true">♪</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="35" aria-label="Громкость музыки">
+        <span class="volume-value" id="volumeValue">35%</span>
+      </div>
+      <div class="music-hint" id="musicHint">Музыка повторяется автоматически</div>
+    </aside>
+
+    <footer class="bottom-note">
+      <span>FRUTIGER AERO // Z-CITY</span>
+      <span class="slide-indicator"><i class="indicator-dot is-active" id="dotOne"></i><i class="indicator-dot" id="dotTwo"></i><span id="slideTimer">01 / 02</span></span>
+      <span>TAKE A BREATH. TOUCH THE SKY.</span>
+    </footer>
+  </main>
+
+  <audio id="backgroundMusic" src="assets/lease-takeshi-abo.mp3" preload="auto" autoplay loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>
