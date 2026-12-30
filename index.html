@@ -12,8 +12,8 @@
 </head>
 <body>
   <main class="scene" aria-label="Загрузочный экран Z-CITY">
-    <div class="background background--a is-visible" id="backgroundA" aria-hidden="true"></div>
-    <div class="background background--b" id="backgroundB" aria-hidden="true"></div>
+    <img class="background background--a is-visible" id="backgroundA" src="assets/background-aero.webp" alt="" aria-hidden="true">
+    <img class="background background--b" id="backgroundB" src="assets/background-cats.webp" alt="" aria-hidden="true">
     <div class="sky-wash" aria-hidden="true"></div>
 
     <div class="bubble bubble--one" aria-hidden="true"></div>
@@ -61,23 +61,14 @@
       </div>
     </section>
 
-    <aside class="music-panel glass-panel" aria-label="Управление музыкой">
+    <aside class="music-panel glass-panel" aria-label="Музыка">
       <div class="music-disc" aria-hidden="true"><span>♪</span></div>
       <div class="music-info">
         <div class="panel-kicker">NOW PLAYING</div>
         <div class="track-title">LEASE</div>
         <div class="track-artist">Takeshi Abo</div>
       </div>
-      <button class="music-button" id="musicButton" type="button" aria-label="Включить музыку" title="Включить музыку">
-        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2a.8.8 0 0 0-1.2.7Z"/></svg>
-        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-      </button>
-      <div class="volume-row">
-        <span aria-hidden="true">♪</span>
-        <input id="volumeSlider" type="range" min="0" max="100" value="35" aria-label="Громкость музыки">
-        <span class="volume-value" id="volumeValue">35%</span>
-      </div>
-      <div class="music-hint" id="musicHint">Музыка повторяется автоматически</div>
+      <div class="music-state"><span class="music-state-dot"></span> AUTO LOOP</div>
     </aside>
 
     <footer class="bottom-note">
