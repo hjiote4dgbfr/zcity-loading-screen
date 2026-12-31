@@ -5,7 +5,11 @@
   var dots = document.querySelectorAll(".indicator-dot");
   var tracks = [
     {src:"assets/lease-takeshi-abo.mp3", title:"LEASE", artist:"Takeshi Abo"},
-    {src:"assets/new-look.mp3", title:"New Look", artist:"Secret Potion"}
+    {src:"assets/new-look.mp3", title:"New Look", artist:"Secret Potion"},
+    {src:"assets/dire-dire-docks.mp3", title:"Dire Dire Docks", artist:"OSRSBeatz"},
+    {src:"assets/frutiger-aero.mp3", title:"frutiger aero", artist:"inuyasha"},
+    {src:"assets/wii-party.mp3", title:"Wii Party (Main Menu)", artist:"AxiomSeason"},
+    {src:"assets/lotus-waters.mp3", title:"Lotus Waters", artist:"Urotsuki"}
   ];
   var trackIndex = Math.floor(Math.random() * tracks.length);
   var SLIDE_INTERVAL_MS = 10000;
@@ -132,7 +136,9 @@
     audio.addEventListener("canplay", startMusic);
     audio.addEventListener("loadeddata", startMusic);
     audio.addEventListener("ended", function () {
-      trackIndex = (trackIndex + 1) % tracks.length;
+      var nextTrack = Math.floor(Math.random() * (tracks.length - 1));
+      if (nextTrack >= trackIndex) nextTrack++;
+      trackIndex = nextTrack;
       var track = tracks[trackIndex];
       document.querySelector(".track-title").textContent = track.title;
       document.querySelector(".track-artist").textContent = track.artist;
