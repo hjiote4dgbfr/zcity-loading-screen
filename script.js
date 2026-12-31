@@ -38,7 +38,11 @@
   }
 
   window.setInterval(function () {
-    setSlide(currentSlide + 1);
+    if (slides.length > 1) {
+      var next = Math.floor(Math.random() * (slides.length - 1));
+      if (next >= currentSlide) next++;
+      setSlide(next);
+    }
   }, SLIDE_INTERVAL_MS);
 
   function setFixedVolume() {
