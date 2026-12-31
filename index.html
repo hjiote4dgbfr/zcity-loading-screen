@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#58c9ec">
   <meta name="description" content="Z-CITY — Frutiger Aero loading screen">
   <title>Z-CITY · Connecting</title>
-  <link rel="preload" as="image" href="assets/background-aero.webp">
-  <link rel="preload" as="image" href="assets/background-cats.webp">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="scene" aria-label="Загрузочный экран Z-CITY">
-    <img class="background background--a is-visible" id="backgroundA" src="assets/background-aero.webp" alt="" aria-hidden="true">
-    <img class="background background--b" id="backgroundB" src="assets/background-cats.webp" alt="" aria-hidden="true">
+    <img class="background is-visible" src="assets/background-1.webp" alt="" aria-hidden="true">
+    <img class="background" src="assets/background-2.webp" alt="" aria-hidden="true">
+    <img class="background" src="assets/background-3.webp" alt="" aria-hidden="true">
+    <img class="background" src="assets/background-4.webp" alt="" aria-hidden="true">
     <div class="sky-wash" aria-hidden="true"></div>
 
     <div class="bubble bubble--one" aria-hidden="true"></div>
@@ -73,12 +73,12 @@
 
     <footer class="bottom-note">
       <span>FRUTIGER AERO // Z-CITY</span>
-      <span class="slide-indicator"><i class="indicator-dot is-active" id="dotOne"></i><i class="indicator-dot" id="dotTwo"></i><span id="slideTimer">01 / 02</span></span>
+      <span class="slide-indicator"><i class="indicator-dot is-active"></i><i class="indicator-dot"></i><i class="indicator-dot"></i><i class="indicator-dot"></i><span id="slideTimer">01 / 04</span></span>
       <span>TAKE A BREATH. TOUCH THE SKY.</span>
     </footer>
   </main>
 
-  <audio id="backgroundMusic" src="assets/lease-takeshi-abo.mp3" preload="auto" autoplay loop></audio>
-  <script src="script.js"></script>
+  <audio id="backgroundMusic" src="assets/lease-takeshi-abo.mp3" preload="auto" autoplay></audio>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
