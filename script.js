@@ -1,17 +1,16 @@
 (function () {
   "use strict";
 
-  var SLIDES = [
-    { label: "01 / 02" },
-    { label: "02 / 02" }
+  var slides = document.querySelectorAll(".background");
+  var dots = document.querySelectorAll(".indicator-dot");
+  var tracks = [
+    {src:"assets/lease-takeshi-abo.mp3", title:"LEASE", artist:"Takeshi Abo"},
+    {src:"assets/new-look.mp3", title:"New Look", artist:"Secret Potion"}
   ];
-  var SLIDE_INTERVAL_MS = 30000;
+  var trackIndex = 0;
+  var SLIDE_INTERVAL_MS = 10000;
   var MUSIC_VOLUME = 0.5;
 
-  var bgA = document.getElementById("backgroundA");
-  var bgB = document.getElementById("backgroundB");
-  var dotOne = document.getElementById("dotOne");
-  var dotTwo = document.getElementById("dotTwo");
   var slideTimer = document.getElementById("slideTimer");
   var audio = document.getElementById("backgroundMusic");
   var musicPanel = document.querySelector(".music-panel");
@@ -25,22 +24,17 @@
   var mapNameElement = document.getElementById("mapName");
 
   var currentSlide = 0;
-  var showingA = true;
   var totalFiles = null;
   var neededFiles = null;
   var retryTimer = null;
 
   function setSlide(index) {
-    currentSlide = index % SLIDES.length;
-    var incoming = showingA ? bgB : bgA;
-    var outgoing = showingA ? bgA : bgB;
-    incoming.classList.add("is-visible");
-    outgoing.classList.remove("is-visible");
-    showingA = !showingA;
-
-    dotOne.classList.toggle("is-active", currentSlide === 0);
-    dotTwo.classList.toggle("is-active", currentSlide === 1);
-    slideTimer.textContent = SLIDES[currentSlide].label;
+    currentSlide = index % slides.length;
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.toggle("is-visible", i === currentSlide);
+      dots[i].classList.toggle("is-active", i === currentSlide);
+    }
+    slideTimer.textContent = "0" + (currentSlide + 1) + " / 0" + slides.length;
   }
 
   window.setInterval(function () {
@@ -83,7 +77,7 @@
   function startMusic() {
     if (!audio) return;
     setFixedVolume();
-    audio.loop = true;
+    audio.loop = false;
 
     if (!audio.paused && !audio.ended) {
       updateMusicState(true);
@@ -110,7 +104,7 @@
   }
 
   if (audio) {
-    audio.loop = true;
+    audio.loop = false;
     audio.volume = MUSIC_VOLUME;
     audio.muted = false;
     audio.addEventListener("play", function () {
@@ -131,7 +125,12 @@
     audio.addEventListener("canplay", startMusic);
     audio.addEventListener("loadeddata", startMusic);
     audio.addEventListener("ended", function () {
-      try { audio.currentTime = 0; } catch (error) {}
+      trackIndex = (trackIndex + 1) % tracks.length;
+      var track = tracks[trackIndex];
+      document.querySelector(".track-title").textContent = track.title;
+      document.querySelector(".track-artist").textContent = track.artist;
+      audio.src = track.src;
+      audio.load();
       startMusic();
     });
     audio.addEventListener("error", function () {
