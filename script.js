@@ -41,6 +41,8 @@
     slideTimer.textContent = "0" + (currentSlide + 1) + " / 0" + slides.length;
   }
 
+  if (slides.length) setSlide(Math.floor(Math.random() * slides.length));
+
   window.setInterval(function () {
     if (slides.length > 1) {
       var next = Math.floor(Math.random() * (slides.length - 1));
