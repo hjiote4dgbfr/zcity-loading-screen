@@ -7,7 +7,7 @@
     {src:"assets/lease-takeshi-abo.mp3", title:"LEASE", artist:"Takeshi Abo"},
     {src:"assets/new-look.mp3", title:"New Look", artist:"Secret Potion"}
   ];
-  var trackIndex = 0;
+  var trackIndex = Math.floor(Math.random() * tracks.length);
   var SLIDE_INTERVAL_MS = 10000;
   var MUSIC_VOLUME = 0.5;
 
@@ -109,6 +109,9 @@
 
   if (audio) {
     audio.loop = false;
+    audio.src = tracks[trackIndex].src;
+    document.querySelector('.track-title').textContent = tracks[trackIndex].title;
+    document.querySelector('.track-artist').textContent = tracks[trackIndex].artist;
     audio.volume = MUSIC_VOLUME;
     audio.muted = false;
     audio.addEventListener("play", function () {
