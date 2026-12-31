@@ -119,3 +119,6 @@ h1 span { color: #d2ffff; text-shadow: 0 2px 22px rgba(18,176,209,.5); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Hide slideshow counter without changing slideshow logic. */
+.slide-indicator { display: none !important; }
